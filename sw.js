@@ -11,7 +11,7 @@
  */
 'use strict';
 
-const CACHE_VERSION = 'c551c36cad';
+const CACHE_VERSION = 'b1a0073cae';
 const CACHE_PREFIX = 'i-tort-';
 const CACHE = CACHE_PREFIX + CACHE_VERSION;
 const PAGE = './';
@@ -135,7 +135,8 @@ const PHOTO_PRECACHE = [
   './photos/tattiler-t.webp',
   './photos/tattiler.webp',
   './photos/torty-t.webp',
-  './photos/torty.webp'
+  './photos/torty.webp',
+  './photos/hero-bg.webp'
 ];
 const photosUrl = new URL('./photos/', self.location).href;
 
