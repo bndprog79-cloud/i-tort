@@ -15,7 +15,7 @@
 <meta property="og:description" content="Меню с ценами. Заказ в WhatsApp">
 <meta property="og:url" content="https://bndprog79-cloud.github.io/i-tort/">
 <meta property="og:locale" content="ru_RU">
-<meta property="og:image" content="https://bndprog79-cloud.github.io/i-tort/og-image.jpg?v=7408041613">
+<meta property="og:image" content="https://bndprog79-cloud.github.io/i-tort/og-image.jpg?v=f8f39ef804">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -23,7 +23,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="I-Tort — торты, десерты и сеты в Астане">
 <meta name="twitter:description" content="Меню с ценами. Заказ в WhatsApp">
-<meta name="twitter:image" content="https://bndprog79-cloud.github.io/i-tort/og-image.jpg?v=7408041613">
+<meta name="twitter:image" content="https://bndprog79-cloud.github.io/i-tort/og-image.jpg?v=f8f39ef804">
 <!--OG:END-->
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <style>
@@ -845,7 +845,7 @@
 /* ── Шапка «Кондитерская» (settings.heroStyle: "konditer"; вставляет сборка в место HERO_KONDITER_CSS, без настройки — пусто;
      10.12.2026, первое — i-tort). Светлая, как бумажное меню кондитерской: над шапкой — слой с картинкой (.kd-bg из engine/food/konditer.js;
      assets/hero-bg.* клиента → photos/hero-bg.webp, отдельным файлом; кремовый фон, украшения в верхних углах) шириной окна, но не шире
-     колонки (480 px), картинка по ширине слоя (оба угла видны целиком; на 480 px — 480×240), низ слоя (на широком экране — и края слева, справа) плавно уходит в фон темы
+     колонки (480 px), ниже строки кнопок (top 60 px: украшения не под «Поделиться», QR, RU/KZ; над слоем — ровный фон), картинка по ширине слоя (оба угла видны целиком; на 480 px — 480×240), верх и низ слоя (на широком экране — и края слева, справа) плавно уходят в фон темы
      (маски) — шва нет (фон темы --bg сборка берёт по низу картинки). Логотип — круг с белым зазором и тонким кольцом второго цвета (--accent-2); название и заголовок «Меню» —
      шрифт с засечками «Playfair K» (library/fonts/playfair-700.woff2, встраивает сборка только у такого кафе), цвет --accent-strong;
      подпись — разрядкой между двумя тонкими линиями, на верхней — бантик (SVG); кнопки — белые круги с тонким кольцом --accent-2.
@@ -853,17 +853,21 @@
   .screen { position: relative; }
   .screen > .topbar, .screen > .hero, .screen > .actions { position: relative; z-index: 1; }
   .kd-bg {
-    position: absolute; z-index: 0; top: calc(-1 * env(safe-area-inset-top)); left: 50%; width: 100vw; width: min(100vw, 480px); height: 240px;
+    position: absolute; z-index: 0; top: 60px; left: 50%; width: 100vw; width: min(100vw, 480px); height: 240px;
     transform: translateX(-50%); pointer-events: none;
     background-color: transparent; background-position: center top; background-size: 100% auto; background-repeat: no-repeat;
-    -webkit-mask-image: linear-gradient(#000 58%, transparent); mask-image: linear-gradient(#000 58%, transparent);
+    -webkit-mask-image: linear-gradient(transparent, #000 5%, #000 58%, transparent); mask-image: linear-gradient(transparent, #000 5%, #000 58%, transparent);
+  }
+  /* узкий телефон (до 359 px): картинка чуть крупнее ширины, углы уходят к краям — украшения не касаются кольца логотипа */
+  @media (max-width: 359px) {
+    .kd-bg { background-size: 118% auto; }
   }
   /* широкий экран: колонка 480 px — края картинки слева и справа тоже уходят в фон страницы */
   @media (min-width: 481px) {
     .kd-bg {
-      -webkit-mask-image: linear-gradient(#000 58%, transparent), linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent);
+      -webkit-mask-image: linear-gradient(transparent, #000 5%, #000 58%, transparent), linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent);
       -webkit-mask-composite: source-in;
-      mask-image: linear-gradient(#000 58%, transparent), linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent);
+      mask-image: linear-gradient(transparent, #000 5%, #000 58%, transparent), linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent);
       mask-composite: intersect;
     }
   }

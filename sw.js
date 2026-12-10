@@ -11,7 +11,7 @@
  */
 'use strict';
 
-const CACHE_VERSION = 'b1a0073cae';
+const CACHE_VERSION = '4d0bc04cf8';
 const CACHE_PREFIX = 'i-tort-';
 const CACHE = CACHE_PREFIX + CACHE_VERSION;
 const PAGE = './';
